@@ -48,23 +48,22 @@ public class Order {
     @Embedded
     private PaymentDetails paymentDetails = new PaymentDetails();
 
+//    private PaymentStatus paymentStatus;
+
     private double totalMrpPrice;
 
-    private double totalSellingPrice;
+    private Integer totalSellingPrice;
 
     private double discount;
 
     @Enumerated(EnumType.STRING)
     private OrderStatus orderStatus = OrderStatus.PENDING;
-
     private int totalItem;
 
-    @Enumerated(EnumType.STRING)
-    private PaymentStatus paymentStatus = PaymentStatus.PENDING;
 
-    private LocalDateTime orderDate;
+    private LocalDateTime orderDate = LocalDateTime.now();
 
-    private LocalDateTime deliveryDate;
+    private LocalDateTime deliveryDate = orderDate.plusDays(7);
 
     @PrePersist
     protected void onCreate() {

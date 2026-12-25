@@ -7,6 +7,8 @@ import com.shuvora.service.CartItemService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.util.Objects;
+
 @Service
 @RequiredArgsConstructor
 public class CartItemServiceImpl implements CartItemService {
@@ -20,7 +22,7 @@ public class CartItemServiceImpl implements CartItemService {
 
         if(cartItemUser.getUserId().equals(userId)){
             item.setQuantity(cartItem.getQuantity());
-            item.setMrpPrice(item.getQuantity() *item.getProduct().getMrpPrice());
+            item.setMrpPrice(item.getQuantity() * cartItem.getMrpPrice());
             item.setSellingPrice((int)(item.getQuantity() * item.getProduct().getSellingPrice()));
             return cartItemRepository.save(item);
         }
@@ -31,8 +33,8 @@ public class CartItemServiceImpl implements CartItemService {
     public void removeCartItem(Long userId, Long cartItemId) throws Exception {
         CartItem item = this.findCartItemById(cartItemId);
         User user = item.getCart().getUser();
-        if(user.getUserId().equals(userId)){
-            cartItemRepository.delete(item);
+        if (!Objects.equals(item.getUserId(), user.getUserId())) {
+            throw new Exception("You can't delete this cartItem");
         }
         throw new Exception("You can't delete this cartItem");
     }

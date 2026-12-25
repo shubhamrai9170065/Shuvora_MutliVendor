@@ -31,7 +31,7 @@ public class Cart {
     )
     private Set<CartItem> cartItems = new HashSet<>();
 
-    private double totalSellingPrice;
+    private Integer totalSellingPrice;
     private Integer totalItem;
     private double totalMrpPrice;
     private double discount;

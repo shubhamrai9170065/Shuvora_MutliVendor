@@ -31,7 +31,9 @@ public class OrderItem {
 
     private int quantity;
 
-    private Double mrpPrice;
+    private Integer mrpPrice;
 
-    private Double sellingPrice;
+    private Integer sellingPrice;
+
+    private Long userId;
 }

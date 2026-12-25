@@ -1,12 +1,13 @@
-
 package com.shuvora.service.impl;
 
 import com.shuvora.entity.Cart;
 import com.shuvora.entity.CartItem;
 import com.shuvora.entity.Product;
 import com.shuvora.entity.User;
+import com.shuvora.mapper.CartMapper;
 import com.shuvora.repository.CartItemRepository;
 import com.shuvora.repository.CartRepository;
+import com.shuvora.response.CartResponse;
 import com.shuvora.service.CartService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -27,7 +28,10 @@ public class CartServiceImpl implements CartService {
             throw new IllegalArgumentException("Quantity must be greater than 0");
         }
 
-        Cart cart = findUserCart(user);
+        Cart cart = cartRepository.findByUser_UserId(user.getUserId())
+                .orElseThrow(() -> new RuntimeException(
+                        "Cart not found for user: " + user.getUserId()
+                ));
 
         CartItem existingItem =
                 cartItemRepository.findByCartAndProductAndSize(cart, product, size);
@@ -67,7 +71,7 @@ public class CartServiceImpl implements CartService {
     }
 
     @Override
-    public Cart findUserCart(User user) {
+    public CartResponse findUserCart(User user) {
 
         Cart cart = cartRepository.findByUser_UserId(user.getUserId())
                 .orElseThrow(() -> new RuntimeException(
@@ -87,6 +91,7 @@ public class CartServiceImpl implements CartService {
 
         cart.setTotalMrpPrice(totalPrice);
         cart.setTotalSellingPrice(totalDiscountedPrice);
+        cart.setUser(user);
 
         cart.setDiscount(
                 calculateTotalDiscountPercent(totalPrice, totalDiscountedPrice)
@@ -94,7 +99,7 @@ public class CartServiceImpl implements CartService {
 
         cart.setTotalItem(totalItem);
 
-        return cart;
+        return CartMapper.toCartResponse(cart);
     }
 
     public int calculateTotalDiscountPercent(int mrpPrice, int sellingPrice) {

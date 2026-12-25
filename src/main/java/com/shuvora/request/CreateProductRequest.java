@@ -21,11 +21,11 @@ public class CreateProductRequest {
 
     @NotNull(message = "MRP price is required")
     @Positive(message = "MRP price must be greater than zero")
-    private Double mrpPrice;
+    private Integer mrpPrice;
 
     @NotNull(message = "Selling price is required")
     @Positive(message = "Selling price must be greater than zero")
-    private Double sellingPrice;
+    private Integer sellingPrice;
 
     @NotNull(message = "Product quantity is required")
     @PositiveOrZero(message = "Quantity cannot be negative")

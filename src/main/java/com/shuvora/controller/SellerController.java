@@ -1,7 +1,9 @@
 package com.shuvora.controller;
 
+import com.shuvora.config.JwtProvider;
 import com.shuvora.domain.AccountStatus;
 import com.shuvora.entity.Seller;
+import com.shuvora.entity.SellerReport;
 import com.shuvora.entity.VerificationCode;
 import com.shuvora.repository.VerificationCodeRepository;
 import com.shuvora.request.CreateSellerRequest;
@@ -10,6 +12,7 @@ import com.shuvora.request.EmailVerifyRequest;
 import com.shuvora.request.UpdateSellerRequest;
 import com.shuvora.response.AuthResponse;
 import com.shuvora.service.AuthService;
+import com.shuvora.service.SellerReportService;
 import com.shuvora.service.SellerService;
 import com.shuvora.service.impl.EmailService;
 import lombok.RequiredArgsConstructor;
@@ -30,6 +33,8 @@ public class SellerController {
     private final VerificationCodeRepository verificationCodeRepository;
     private final EmailService emailService;
     private final PasswordEncoder passwordEncoder;
+    private final JwtProvider jwtProvider;
+    private final SellerReportService sellerReportService;
 
     @PostMapping("/login")
     public ResponseEntity<AuthResponse> loginSeller(@RequestBody EmailLoginRequest request) throws Exception{
@@ -126,5 +131,14 @@ public class SellerController {
     public ResponseEntity<Void> deleteSeller(@PathVariable Long id) throws Exception {
         sellerService.deleteSeller(id);
         return ResponseEntity.noContent().build();
+    }
+
+    @GetMapping("/report")
+    public ResponseEntity<SellerReport> getSellerReport(@RequestHeader("Authorization") String jwt) throws Exception{
+//        String email = jwtProvider.getEmailFromToken(jwt);
+//        Seller seller =  sellerService.getSellerByEmail(email);
+        Seller seller = sellerService.getSellerProfile(jwt);
+        SellerReport report = sellerReportService.getSellerReport(seller);
+        return new ResponseEntity<>(report, HttpStatus.OK);
     }
 }

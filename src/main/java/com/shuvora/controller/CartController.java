@@ -6,6 +6,7 @@ import com.shuvora.entity.Product;
 import com.shuvora.entity.User;
 import com.shuvora.request.AddCartItemRequest;
 import com.shuvora.response.ApiResponse;
+import com.shuvora.response.CartResponse;
 import com.shuvora.service.CartItemService;
 import com.shuvora.service.CartService;
 import com.shuvora.service.ProductService;
@@ -20,18 +21,17 @@ import org.springframework.web.bind.annotation.*;
 @RequiredArgsConstructor
 public class CartController {
     private final CartService cartService;
-    private final CartItemService cartItemService;
     private final UserService userService;
     private final ProductService productService;
 
     @GetMapping
-    public ResponseEntity<Cart> findUserCart(@RequestHeader("Authorization") String jwt) throws Exception {
+    public ResponseEntity<CartResponse> findUserCart(@RequestHeader("Authorization") String jwt) throws Exception {
         User user = userService.findUserByJwtToken(jwt);
-        Cart cart = cartService.findUserCart(user);
+        CartResponse cart = cartService.findUserCart(user);
         return new ResponseEntity<>(cart, HttpStatus.OK);
     }
 
-    @PutMapping("/add")
+    @PostMapping("/add")
     public ResponseEntity<CartItem> addItemToCart(@RequestHeader("Authorization") String jwt, @RequestBody AddCartItemRequest addCartItemRequest) throws Exception {
         User user = userService.findUserByJwtToken(jwt);
         Product product = productService.findProductById(addCartItemRequest.getProductId());
@@ -41,13 +41,6 @@ public class CartController {
         return new ResponseEntity(item, HttpStatus.ACCEPTED);
     }
 
-    @DeleteMapping("/item/{cartItemId}")
-    public ResponseEntity<ApiResponse> deleteCartItem(@RequestHeader("Authorization") String jwt, @PathVariable Long cartItemId) throws Exception {
-        User user = userService.findUserByJwtToken(jwt);
-        cartItemService.removeCartItem(user.getUserId(), cartItemId);
-        ApiResponse res = new ApiResponse();
-        res.setMessage("Item deleted from cart successfully: true");
-        return new ResponseEntity(res, HttpStatus.ACCEPTED);
-    }
+
 
 }

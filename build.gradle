@@ -26,14 +26,16 @@ dependencies {
     implementation 'org.springframework.boot:spring-boot-starter-security'
     implementation 'org.springframework.boot:spring-boot-starter-webmvc'
 
-    // Email - Sending emails using JavaMailSender
+    // Email
     implementation 'org.springframework.boot:spring-boot-starter-mail'
 
-    // WebClient - External API communication
-//    implementation 'org.springframework.boot:spring-boot-starter-webflux'
+    // Spring Boot Actuator
+    implementation 'org.springframework.boot:spring-boot-starter-actuator'
+
+    // WebClient
     implementation 'org.springframework.boot:spring-boot-starter-webclient'
 
-    // JWT - Token generation and validation
+    // JWT
     implementation 'io.jsonwebtoken:jjwt-api:0.13.0'
     runtimeOnly 'io.jsonwebtoken:jjwt-impl:0.13.0'
     runtimeOnly 'io.jsonwebtoken:jjwt-jackson:0.13.0'
@@ -41,18 +43,24 @@ dependencies {
     // Swagger / OpenAPI
     implementation 'org.springdoc:springdoc-openapi-starter-webmvc-ui:3.2.1'
 
-    // Environment variables
+    // Environment Variables
     implementation 'io.github.cdimascio:dotenv-java:3.2.0'
 
     // Lombok
     compileOnly 'org.projectlombok:lombok'
     annotationProcessor 'org.projectlombok:lombok'
 
-    // Development tools
+    // Development Tools
     developmentOnly 'org.springframework.boot:spring-boot-devtools'
 
     // PostgreSQL
     runtimeOnly 'org.postgresql:postgresql'
+
+    // Payment Gateway - Razorpay
+    implementation 'com.razorpay:razorpay-java:1.4.10'
+
+    // Payment Gateway - Stripe
+    implementation 'com.stripe:stripe-java:35.0.0'
 
     // Testing
     testImplementation 'org.springframework.boot:spring-boot-starter-data-jpa-test'

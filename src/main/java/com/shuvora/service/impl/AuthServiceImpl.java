@@ -95,9 +95,9 @@ public class AuthServiceImpl implements AuthService {
             cartRepository.save(cart);
 
             // 7. Create WishList
-            WishList wishList = new WishList();
-            wishList.setUser(user);
-            wishListRepository.save(wishList);
+//            WishList wishList = new WishList();
+//            wishList.setUser(user);
+//            wishListRepository.save(wishList);
         }
 
         // 8. Map VerificationCode with User

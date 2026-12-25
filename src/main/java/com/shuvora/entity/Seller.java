@@ -32,12 +32,15 @@ public class Seller {
     @Column(nullable = false)
     private String password;
 
+    @JsonIgnore
     @Embedded
     private BusinessDetails businessDetails = new BusinessDetails();
 
+    @JsonIgnore
     @Embedded
     private BankDetails bankDetails = new BankDetails();
 
+    @JsonIgnore
     @OneToOne(cascade = CascadeType.ALL)
     @JoinColumn(name = "pickup_address_id")
     private Address pickupAddress = new Address();

@@ -2,6 +2,7 @@ package com.shuvora.service.impl;
 
 import com.shuvora.config.JwtProvider;
 import com.shuvora.entity.User;
+import com.shuvora.exceptions.UserException;
 import com.shuvora.repository.UserRepository;
 import com.shuvora.service.UserService;
 import jakarta.transaction.Transactional;
@@ -19,26 +20,25 @@ public class UserServiceImpl implements UserService {
 
 
     @Override
-    public User findUserByJwtToken(String token) throws Exception {
+    public User findUserByJwtToken(String token) throws UserException {
         String email = jwtProvider.getEmailFromToken(token);
         return this.findUserByEmail(email);
     }
 
     @Override
-    public User findUserByEmail(String email) throws Exception {
+    public User findUserByEmail(String email) throws UserException {
 
         User user = userRepository.findByEmail(email);
         if(user == null){
-            throw new Exception("User not found with emial " + email);
+            throw new UserException("User not found with emial " + email);
         }
         return user;
     }
 
     @Override
     @Transactional
-    public void deleteUserById(Long id) throws Exception {
-        User user = userRepository.findById(id).orElseThrow(() -> new Exception("User not found for id: " + id));
+    public void deleteUserById(Long id) throws UserException {
+        User user = userRepository.findById(id).orElseThrow(() -> new UserException("User not found for id: " + id));
         userRepository.delete(user);
-        return;
     }
 }

@@ -1,6 +1,7 @@
 
 package com.shuvora.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -27,9 +28,9 @@ public class Product {
     @Column(length = 5000)
     private String description;
 
-    private Double mrpPrice;
+    private Integer mrpPrice;
 
-    private Double sellingPrice;
+    private Integer sellingPrice;
 
     private Integer discountPercent;
 
@@ -51,6 +52,7 @@ public class Product {
     @JoinColumn(name = "category_id")
     private Category category;
 
+    @JsonIgnore
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "seller_id", nullable = false)
     private Seller seller;
