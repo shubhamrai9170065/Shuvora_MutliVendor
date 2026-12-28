@@ -23,4 +23,5 @@ public interface ProductReposistory extends JpaRepository<Product, Long>, JpaSpe
     """)
     List<Product> searchProduct(@Param("query") String query);
 //    List<Product> searchProduct(@Param("query") String query);
+
 }

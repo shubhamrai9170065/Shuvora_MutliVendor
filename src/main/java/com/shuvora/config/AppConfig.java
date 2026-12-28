@@ -48,6 +48,7 @@ public class AppConfig {
 
                   // All other API endpoints require authentication7
                   .requestMatchers("/api/**").authenticated()
+                  .requestMatchers("/admin/**").hasRole("ADMIN")
 
                   // Allow all remaining requests
                   .anyRequest().permitAll()
