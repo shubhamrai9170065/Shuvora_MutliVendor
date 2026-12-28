@@ -1,5 +1,6 @@
 package com.shuvora.exceptions.handler;
 
+import com.shuvora.entity.Review;
 import com.shuvora.exceptions.*;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -79,6 +80,46 @@ public class GlobalExceptionHandler {
     public ErrorDetails PaymentOrderExceptionHandler(PaymentOrderException paymentOrderException, WebRequest webRequest){
         ErrorDetails  errorDetails = new ErrorDetails();
         errorDetails.setError(paymentOrderException.getMessage());
+        errorDetails.setDetails(webRequest.getDescription(true));
+        errorDetails.setTimestamp(LocalDateTime.now());
+        return errorDetails;
+    }
+
+    @ExceptionHandler(ReviewException.class)
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    public ErrorDetails ReviewException(ReviewException reviewException, WebRequest webRequest){
+        ErrorDetails errorDetails = new ErrorDetails();
+        errorDetails.setError(reviewException.getMessage());
+        errorDetails.setDetails(webRequest.getDescription(true));
+        errorDetails.setTimestamp(LocalDateTime.now());
+        return errorDetails;
+    }
+
+    @ExceptionHandler(CouponNotFoundException.class)
+    @ResponseStatus(HttpStatus.NOT_FOUND)
+    public ErrorDetails CouponNotFoundException(CouponNotFoundException couponNotFoundException, WebRequest webRequest){
+        ErrorDetails errorDetails = new ErrorDetails();
+        errorDetails.setError(couponNotFoundException.getMessage());
+        errorDetails.setDetails(webRequest.getDescription(true));
+        errorDetails.setTimestamp(LocalDateTime.now());
+        return errorDetails;
+    }
+
+    @ExceptionHandler(HomeCategoryException.class)
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    public ErrorDetails HomeCategoryException(HomeCategoryException homeCategoryException, WebRequest webRequest){
+        ErrorDetails errorDetails = new ErrorDetails();
+        errorDetails.setError(homeCategoryException.getMessage());
+        errorDetails.setDetails(webRequest.getDescription(true));
+        errorDetails.setTimestamp(LocalDateTime.now());
+        return errorDetails;
+    }
+
+    @ExceptionHandler(DealNotFoundException.class)
+    @ResponseStatus(HttpStatus.NOT_FOUND)
+    public ErrorDetails DealNotFoundExceptionHandler(DealNotFoundException dealNotFoundException, WebRequest webRequest){
+        ErrorDetails errorDetails = new ErrorDetails();
+        errorDetails.setError(dealNotFoundException.getMessage());
         errorDetails.setDetails(webRequest.getDescription(true));
         errorDetails.setTimestamp(LocalDateTime.now());
         return errorDetails;

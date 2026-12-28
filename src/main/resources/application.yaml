@@ -1,3 +1,4 @@
+
 server:
   port: 9090
 
@@ -12,7 +13,6 @@ spring:
     url: ${DB_URL}
     username: ${DB_USERNAME}
     password: ${DB_PASSWORD}
-
 
   jpa:
     hibernate:
@@ -34,3 +34,9 @@ spring:
           auth: true
           starttls:
             enable: true
+
+# Razorpay payment gateway configuration
+razorpay:
+  key:
+    id: ${RAZORPAY_KEY_ID}
+    secret: ${RAZORPAY_KEY_SECRET}

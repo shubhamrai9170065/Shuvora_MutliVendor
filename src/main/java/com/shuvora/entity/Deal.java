@@ -2,15 +2,14 @@
 package com.shuvora.entity;
 
 import jakarta.persistence.*;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+import lombok.*;
 
 @Entity
 @Table(name = "deals")
 @Getter
 @Setter
 @NoArgsConstructor
+@AllArgsConstructor
 public class Deal {
 
     @Id
@@ -22,4 +21,5 @@ public class Deal {
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "home_category_id")
     private HomeCategory homeCategory;
+
 }

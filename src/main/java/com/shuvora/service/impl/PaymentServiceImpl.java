@@ -19,6 +19,7 @@ import com.stripe.model.checkout.Session;
 import com.stripe.param.checkout.SessionCreateParams;
 import lombok.RequiredArgsConstructor;
 import org.json.JSONObject;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
 import java.util.Set;
@@ -29,8 +30,12 @@ public class PaymentServiceImpl implements PaymentService {
 
     private final PaymentOrderRepository paymentOrderRepository;
     private final OrderRepository orderRepository;
-    private final String apiKey = "afd";
-    private final String apiSecret = "afd";
+
+    @Value("${razorpay.key.id}")
+    private  String apiKey;
+
+    @Value("${razorpay.key.secret}")
+    private String apiSecret;
     private final String stripeSecretKey = "adf";
 
     @Override

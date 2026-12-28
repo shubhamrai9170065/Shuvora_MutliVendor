@@ -24,7 +24,7 @@ public class Coupon {
     @Column(unique = true, nullable = false)
     private String code;
 
-    private double discountPercentage;
+    private Integer discountPercentage;
 
     private LocalDate validityStartDate;
 
