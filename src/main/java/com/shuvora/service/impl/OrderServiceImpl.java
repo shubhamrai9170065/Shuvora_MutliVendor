@@ -12,6 +12,7 @@ import com.shuvora.service.OrderService;
 import com.shuvora.service.SellerService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.*;
 import java.util.stream.Collectors;
@@ -130,15 +131,24 @@ public class OrderServiceImpl implements OrderService {
     }
 
     @Override
+    @Transactional
     public Order cancelOrder(Long orderId, User user) throws OrderException {
-        Order order = this.findOrderById(orderId);
-        if (!order.getUser().getUserId().equals(user.getUserId())) {
-            throw new OrderException("Enter the correct user id");
-        }
-        order.setOrderStatus(OrderStatus.CANCELLED);
-        return order;
-    }
 
+        Order order = findOrderById(orderId);
+
+        if (!order.getUser().getUserId().equals(user.getUserId())) {
+            throw new OrderException("You cannot cancel this order");
+        }
+
+        if (order.getOrderStatus() == OrderStatus.DELIVERED ||
+                order.getOrderStatus() == OrderStatus.CANCELLED) {
+            throw new OrderException("This order cannot be cancelled");
+        }
+
+        order.setOrderStatus(OrderStatus.CANCELLED);
+
+        return orderRepository.save(order);
+    }
     @Override
     public OrderItem findOrderItemById(Long orderItemId) throws OrderException {
         return orderItemRepository.findById(orderItemId).

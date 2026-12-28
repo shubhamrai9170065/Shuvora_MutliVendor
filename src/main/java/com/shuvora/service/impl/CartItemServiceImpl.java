@@ -1,11 +1,13 @@
 package com.shuvora.service.impl;
 
+import com.shuvora.entity.Cart;
 import com.shuvora.entity.CartItem;
 import com.shuvora.entity.User;
 import com.shuvora.repository.CartItemRepository;
 import com.shuvora.service.CartItemService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Objects;
 
@@ -30,13 +32,19 @@ public class CartItemServiceImpl implements CartItemService {
     }
 
     @Override
+    @Transactional
     public void removeCartItem(Long userId, Long cartItemId) throws Exception {
-        CartItem item = this.findCartItemById(cartItemId);
-        User user = item.getCart().getUser();
-        if (!Objects.equals(item.getUserId(), user.getUserId())) {
-            throw new Exception("You can't delete this cartItem");
+
+        CartItem item = findCartItemById(cartItemId);
+
+        if (!Objects.equals(item.getCart().getUser().getUserId(), userId)) {
+            throw new Exception("You can't delete this cart item");
         }
-        throw new Exception("You can't delete this cartItem");
+
+        Cart cart = item.getCart();
+        cart.removeCartItem(item);
+
+        cartItemRepository.delete(item);
     }
 
     @Override

@@ -284,7 +284,7 @@ public class ProductServiceImpl implements ProductService {
             throws ProductException {
 
         List<Product> products =
-                productReposistory.findBySeller(sellerId);
+                productReposistory.findBySeller_SellerId(sellerId);
 
         if (products.isEmpty()) {
             throw new ProductException(

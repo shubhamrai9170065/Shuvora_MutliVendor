@@ -65,7 +65,7 @@ public class PaymentServiceImpl implements PaymentService {
 
     @Override
     public boolean proceedPaymentOrder(PaymentOrder paymentOrder, String paymentId, String paymentLinkId) throws RazorpayException {
-        if(paymentOrder.getStatus().equals(PaymentStatus.PENDING)){
+        if (paymentOrder.getStatus() == PaymentOrderStatus.PENDING) {
             RazorpayClient razorPay = new RazorpayClient(apiKey,apiSecret);
             Payment payment = razorPay.payments.fetch(paymentId);
             String status = payment.get("status");

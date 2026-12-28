@@ -9,7 +9,7 @@ import org.springframework.data.repository.query.Param;
 import java.util.List;
 
 public interface ProductReposistory extends JpaRepository<Product, Long>, JpaSpecificationExecutor<Product> {
-    List<Product> findBySeller(Long sellerId);
+    List<Product> findBySeller_SellerId(Long sellerId);
 
     // if we don't want to create findAll method then we have extends JpaSpecificationExcecutor
 //    Page<Product> findAll(Specification<Product> specification, Pageable pageable);

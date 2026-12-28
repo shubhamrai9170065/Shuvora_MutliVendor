@@ -15,13 +15,19 @@ public class SellerReportServiceImpl implements SellerReportService {
     private final SellerReportRepository sellerReportRepository;
 
     @Override
-    public SellerReport getSellerReport(Seller seller) throws SellerReportException {
-        SellerReport sellerReport =  sellerReportRepository.findBySeller_SellerId(seller.getSellerId());
-        if(sellerReport == null){
+    public SellerReport getSellerReport(Seller seller)
+            throws SellerReportException {
+
+        SellerReport sellerReport =
+                sellerReportRepository.findBySeller_SellerId(seller.getSellerId());
+
+        if (sellerReport == null) {
             SellerReport newSellerReport = new SellerReport();
             newSellerReport.setSeller(seller);
-            sellerReportRepository.save(newSellerReport);
+
+            return sellerReportRepository.save(newSellerReport);
         }
+
         return sellerReport;
     }
 

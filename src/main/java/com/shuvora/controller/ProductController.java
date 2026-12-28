@@ -51,9 +51,14 @@ public class ProductController {
     }
 
     @PatchMapping("/update/{productId}")
-    public ResponseEntity<Product> updateProduct(@PathVariable Long id, @RequestBody Product product) throws ProductException {
-        Product products = productService.updateProduct(id,product);
-        return new ResponseEntity<>(products, HttpStatus.OK);
+    public ResponseEntity<Product> updateProduct(
+            @PathVariable("productId") Long productId,
+            @RequestBody Product product) throws ProductException {
+
+        Product updatedProduct =
+                productService.updateProduct(productId, product);
+
+        return ResponseEntity.ok(updatedProduct);
     }
 
 }
